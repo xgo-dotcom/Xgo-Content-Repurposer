@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Xgo Content Repurposer v1.0</title>
+<title>Xgo Content Repurposer v1000.0</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 90px);max-width:760px;margin:0 auto}
@@ -22,8 +22,27 @@ button.secondary{background:#334155}button.small{padding:7px 10px;font-size:13px
 .notice{background:#78350f;border:1px solid #f59e0b;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #334155;padding:8px 4px;text-align:left}
 @media(max-width:480px){h1{font-size:19px}}
-</style></head><body>
-<h1>✂️ Xgo Content Repurposer</h1>
+</style><style id="xgo-spec-style">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left icon rail, phone-first, no overflow */
+html{overflow-x:hidden}
+body{padding-left:56px !important}
+img,canvas,video,iframe,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px;overflow-y:auto;overflow-x:hidden;background:#070d18;border-right:1px solid #1e3a5f;box-sizing:border-box;scrollbar-width:thin}
+.xgo-rail button{flex:0 0 auto;width:42px;height:42px;border-radius:10px;border:1px solid #1e3a5f;background:#0b1626;color:#7dd3fc;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.xgo-rail button:hover,.xgo-rail button:focus-visible{background:#12325a;color:#fff;outline:2px solid #38bdf8;outline-offset:1px}
+.xgo-ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:#0b2a4a;color:#7dd3fc;border:1px solid #1e5a8a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.xgo-spec-help{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;margin:18px auto;padding:16px 18px;background:#0b1220;color:#e2e8f0;border:1px solid #1e3a5f;border-radius:14px;line-height:1.55;font-size:15px;text-align:left}
+.xgo-spec-help h2{margin:0 0 8px;font-size:19px;color:#fff}
+.xgo-spec-help h3{margin:14px 0 6px;font-size:15px;color:#7dd3fc}
+.xgo-spec-help ol{margin:6px 0;padding-left:22px}
+.xgo-spec-help p{margin:6px 0}
+pre{overflow-x:auto;max-width:100%}
+.table-wrap{overflow-x:auto;max-width:100%}
+@media print{.xgo-rail,.xgo-spec-help{display:none !important}body{padding-left:0 !important}}
+</style>
+</head><body>
+<h1>✂️ Xgo Content Repurposer</h1><span class="xgo-ver">v1000.0</span>
 <p class="sub">Turn one long video / podcast into 20–30 short-form posts. Planning &amp; ideas only — no real video cutting, no posting to socials.</p>
 <div class="notice">Planning tool only. It generates post ideas, captions, hooks and a schedule from the title / transcript / notes you paste. It does not cut video, upload, or post to YouTube, TikTok or Instagram.</div>
 
@@ -122,4 +141,55 @@ function loadSample(){document.getElementById('title').value='How I built my fir
 function clearAll(){document.getElementById('title').value='';document.getElementById('source').value='';posts=[];window.posts=posts;favs=new Set();window.favs=favs;document.getElementById('results').innerHTML='';document.getElementById('thumbs').innerHTML='';document.getElementById('status').textContent='Cleared.'}
 document.addEventListener('DOMContentLoaded',()=>{let d=new Date(Date.now()+86400000);document.getElementById('startDate').value=d.toISOString().slice(0,10)});
 </script><footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<nav class="xgo-rail" aria-label="Xgo Content Repurposer sections">
+  <button type="button" data-xgo-target="top" title="Top" aria-label="Scroll to top">⌂</button>
+  <button type="button" data-xgo-target="0" title="Posting schedule" aria-label="Go to section: Posting schedule">▦</button>
+  <button type="button" data-xgo-target="1" title="Favourites" aria-label="Go to section: Favourites">◉</button>
+  <button type="button" data-xgo-target="2" title="Thumbnail text ideas" aria-label="Go to section: Thumbnail text ideas">☰</button>
+  <button type="button" data-xgo-target="help" title="Help, limits and privacy" aria-label="Go to help, limits and privacy">?</button>
+</nav>
+<section class="xgo-spec-help" id="xgo-help" aria-label="Help, honest limits and privacy">
+  <h2>Xgo Content Repurposer <span class="xgo-ver">v1000.0</span></h2>
+  <p>Use the icon rail on the left to jump between sections on your phone — every button works. This is a separate, single-purpose Xgo package.</p>
+  <h3>How to use</h3>
+  <ol>
+    <li>Paste a title plus transcript/notes (one point per line; timestamps like 05:40 work).</li>
+    <li>Choose how many post ideas (20/25/30), tone and platforms, then tap Generate posts.</li>
+    <li>Edit or copy captions, star favourites, and use the thumbnail text ideas.</li>
+    <li>Open Schedule to spread posts over days, then export or copy all captions.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <p>Planning/ideas only: it does not cut video, upload, or post to YouTube, TikTok or Instagram, and no social accounts are connected. Captions are generated from your text — check them before posting.</p>
+  <h3>Local &amp; privacy</h3>
+  <p>Local only: your text is processed in this browser and favourites live in the page session. No account and no network calls.</p>
+  <p>© Joel Garland / Xgo — All Rights Reserved. Ask first / open an issue before coding; pull requests only, at least one approval, and moelzy merges.</p>
+</section>
+
+<script>
+/* Xgo v1000.0 left icon rail: every button scrolls to top, a section, or help */
+(function(){
+  function go(el){
+    if(!el){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}return;}
+    var panel=el.closest?el.closest('[id^="panel-"],[id^="tab-"]'):null;
+    if(panel){
+      var key=panel.id.replace(/^(panel|tab)-/,'');
+      var tab=document.querySelector('[data-tab="'+key+'"]')||document.getElementById('tab'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(tab&&el.offsetParent===null){try{tab.click();}catch(e){}}
+    }
+    if(el.offsetParent===null){var vis=heads.filter(function(h){return h.offsetParent!==null;})[0];if(vis&&vis!==el)el=vis;}
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){return !h.closest('#xgo-help');});
+  document.querySelectorAll('.xgo-rail button[data-xgo-target]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-xgo-target');
+      if(t==='top'){go(null);}
+      else if(t==='help'){go(document.getElementById('xgo-help'));}
+      else{go(heads[parseInt(t,10)]||null);}
+    });
+  });
+})();
+</script>
+
 </body></html>
