@@ -43,7 +43,7 @@ let errors=[],pass=0,fail=0;function t(n,c){c?(pass++,console.log('PASS',n)):(fa
  // phone / layout
  t('viewport meta',!!d.querySelector('meta[name=viewport]'));
  t('safe-area css present',html.includes('safe-area-inset'));
- t('no external URLs',!/https?:\/\//.test(html.replace(/https?:\/\/localhost/g,''))||!html.includes('src="http'));
+ t('no external URLs (except Stripe/PayPal subscription)',!/https?:\/\//.test(html.split('https://buy.stripe.com/').join('').replace(/https?:\/\/localhost/g,''))||!html.includes('src="http'));
 // Xgo new specifications v1000.0 checks
 t('spec v1000.0 in title and visible on page', d.title.includes('v1000.0') && d.body.textContent.includes('v1000.0'));
 t('spec left icon rail with labelled buttons', d.querySelectorAll('.xgo-rail button').length >= 4 && [...d.querySelectorAll('.xgo-rail button')].every(b => b.getAttribute('aria-label') && b.getAttribute('data-xgo-target')));
